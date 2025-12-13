@@ -30,14 +30,10 @@ export async function updateSession(request: NextRequest) {
         }
     );
 
-    // Do not run code between createServerClient and
-    // supabase.auth.getUser(). A simple mistake could make it very hard to debug
-    // issues with users being randomly logged out.
-
     const {
         data: { user },
     } = await supabase.auth.getUser();
-
+/*
     if (
         !user &&
         !request.nextUrl.pathname.startsWith("/login") &&
@@ -50,6 +46,6 @@ export async function updateSession(request: NextRequest) {
         url.pathname = "/login";
         return NextResponse.redirect(url);
     }
-
+*/
     return supabaseResponse;
 }
