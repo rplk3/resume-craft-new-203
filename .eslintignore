@@ -1,0 +1,6 @@
+# Ignore the built Next.js output and node modules
+.next/
+node_modules/
+
+# --- FIX: Ignore the Tailwind configuration file ---
+tailwind.config.js
